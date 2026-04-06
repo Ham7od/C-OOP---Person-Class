@@ -1,0 +1,110 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class clsPerson
+{
+private:
+	 
+	int _ID;
+	string _FirstName;
+	string _LastName;
+	string _Email;
+	string _PhoneNumber;
+	
+public:
+
+	clsPerson(int ID, string FirstName, string LastName, string Email, string PhoneNumber)
+	{
+		_ID = ID;
+		_FirstName = FirstName;
+		_LastName = LastName;
+		_Email = Email;
+		_PhoneNumber = PhoneNumber;
+	}
+
+	
+
+	void SendEmail(string S1, string S2)
+	{
+
+		cout << "The following message sent successfully to email:" << _Email << endl;
+		cout << S1 << endl;
+		cout << S2 << endl;
+	}
+
+	void SendSMS(string S1)
+	{
+		cout << "The following message sent successfully to Phone " << _PhoneNumber << endl;
+		cout << S1 << endl;
+	}
+	
+
+	int ID()
+	{
+		return _ID;
+	}
+
+	void SetFirstName(string FirstName)
+	{
+		_FirstName = FirstName;
+	}
+
+	string FirstName()
+	{
+		return _FirstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+
+	string LastName()
+	{
+		return _LastName;
+	}
+
+	/*void SetFullName(string FullName)
+	{
+		FullName = _FirstName + " " + _LastName;
+		
+	}*/
+
+
+	string FullName()
+	{
+		return _FirstName + " " + _LastName;
+	}
+	
+
+	void Print()
+	{
+		cout << "\n Info: \n";
+		cout << "________________" << endl;
+		cout << "ID\t : " << _ID << endl;
+		cout << "FirstName: " << _FirstName << endl;
+		cout << "LastName : " << _LastName << endl;
+		cout << "FullName : " << FullName() << endl;
+		cout << "Email    : " << _Email << endl;
+		cout << "Phone    : " << _PhoneNumber << endl;
+		cout << "________________" << endl;
+	}
+	
+};
+
+int main()
+{
+	clsPerson Person1(158, "ABDO", "Youssef", "abdo@gmail.com", "0982179624");
+	Person1.Print();
+
+	Person1.SendEmail("Hi", "How are you");
+	Person1.SendSMS("How are you");
+
+	clsPerson Person2(20, "Ali", "Youssef", "ali@gmail.com", "0955");
+	Person2.Print();
+	
+	system("pause>0");
+	return 0;
+}
